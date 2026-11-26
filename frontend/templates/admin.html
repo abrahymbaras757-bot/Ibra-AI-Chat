@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="admin-user-id" content="{{ current_user.id }}">
+  <title>لوحة المسؤول · Ibra AI Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/auth.css') }}">
+</head>
+<body class="auth-page admin-page">
+  <main class="admin-card admin-dashboard">
+    <header class="admin-header">
+      <div>
+        <a href="/" class="back-link">العودة إلى المحادثات</a>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>لوحة تحكم المسؤول</h1>
+        <p class="muted">إدارة الحسابات ومراقبة نشاط المنصة.</p>
+      </div>
+      <div class="admin-avatar" aria-hidden="true">IA</div>
+    </header>
+
+    <section class="admin-stats" aria-label="إحصائيات المنصة">
+      <article class="stat-card"><span>إجمالي المستخدمين</span><strong id="statUsers">—</strong></article>
+      <article class="stat-card"><span>الحسابات النشطة</span><strong id="statActive">—</strong></article>
+      <article class="stat-card"><span>الحسابات المعطلة</span><strong id="statInactive">—</strong></article>
+      <article class="stat-card"><span>المحادثات</span><strong id="statConversations">—</strong></article>
+      <article class="stat-card"><span>الرسائل</span><strong id="statMessages">—</strong></article>
+    </section>
+
+    <section class="admin-users-section">
+      <div class="section-heading">
+        <div><h2>المستخدمون</h2><p class="muted small">يمكنك البحث وتغيير حالة الحساب أو حذفه نهائياً.</p></div>
+        <span id="usersCount" class="users-count">0 حساب</span>
+      </div>
+      <div class="admin-filters">
+        <label class="admin-search"><span class="sr-only">البحث</span><input id="searchUsers" type="search" placeholder="ابحث بالاسم أو البريد الإلكتروني" autocomplete="off"></label>
+        <select id="filterRole" aria-label="تصفية حسب الصلاحية"><option value="all">كل الصلاحيات</option><option value="admin">المسؤولون</option><option value="user">المستخدمون</option></select>
+        <select id="filterStatus" aria-label="تصفية حسب الحالة"><option value="all">كل الحالات</option><option value="active">نشط</option><option value="inactive">معطل</option></select>
+        <button id="refreshUsers" class="btn btn-ghost" type="button">تحديث</button>
+      </div>
+      <div id="adminMessage" class="admin-message" role="status" aria-live="polite"></div>
+      <div class="table-wrap admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>الحساب</th><th>الصلاحية</th><th>الحالة</th><th>المحادثات</th><th>آخر دخول</th><th>الإجراءات</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="6" class="table-empty">جاري تحميل الحسابات...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="admin-footnote">حذف الحساب يزيل محادثاته ورسائله ومرفقاته وذاكرته المرتبطة به نهائياً. لا يمكن التراجع عن هذه العملية.</p>
+    </section>
+  </main>
+  <script src="{{ url_for('static',filename='js/admin.js') }}" defer></script>
+</body>
+</html>

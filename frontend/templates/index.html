@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ibra AI Chat - مساعدك الذكي">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>Ibra AI Chat</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+<body>
+<div class="app-shell" data-initial-conversation-id="{{ initial_conversation_id or '' }}">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">IA</div><div><strong>Ibra AI</strong><span>Intelligent Assistant</span></div></div>
+  <button class="btn btn-primary new-chat-btn" id="newChatBtn">＋ محادثة جديدة</button>
+  <div class="sidebar-label">المحادثات</div>
+  <div id="conversationList" class="conversation-list"><p class="muted small">ستظهر محادثاتك هنا</p></div>
+  <div class="sidebar-footer"><div class="developer">الحساب: <strong>{{ current_user.username }}</strong> · {{ 'مسؤول' if current_user.is_admin else 'مستخدم' }}</div>
+  {% if current_user.is_admin %}<a class="btn btn-ghost full-width" href="{{ url_for('auth.admin_page') }}">لوحة المسؤول</a>{% endif %}
+  <a class="btn btn-ghost full-width" href="{{ url_for('auth.change_password') }}">تغيير كلمة المرور</a>
+  <form method="post" action="{{ url_for('auth.logout') }}" class="logout-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost full-width" type="submit">تسجيل الخروج</button></form>
+  <button class="btn btn-ghost full-width" id="themeToggle">☼ تبديل المظهر</button></div>
+</aside>
+<main class="main-panel">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+<div><strong>Ibra AI Chat</strong><span class="online-dot"></span></div><div class="model-chip" id="modelChip">تلقائي · Gemini ثم Ollama</div></header>
+<section class="chat-scroll" id="chatScroll">
+<div class="welcome" id="welcome"><div class="welcome-logo">IA</div><p class="eyebrow">YOUR AI WORKSPACE</p>
+<h1>مرحباً بك في <span>Ibra AI</span></h1><p class="muted">كيف أستطيع مساعدتك اليوم؟ اكتب سؤالك للبدء.</p>
+<div class="suggestions">
+<button class="suggestion" data-prompt="اشرح لي مفهوم الذكاء الاصطناعي ببساطة">اشرح مفهوم الذكاء الاصطناعي</button>
+<button class="suggestion" data-prompt="ساعدني في كتابة كود Python">ساعدني في البرمجة</button>
+<button class="suggestion" data-prompt="ضع لي خطة مذاكرة فعالة">أنشئ خطة مذاكرة</button>
+</div></div><div id="messages" class="messages" aria-live="polite"></div>
+</section>
+<section class="composer-wrap"><form id="chatForm" class="composer">
+<textarea id="messageInput" rows="1" maxlength="12000" placeholder="اكتب رسالتك إلى Ibra AI..." aria-label="رسالتك"></textarea>
+<div class="attachment-preview" id="attachmentPreview" hidden>
+  <img id="attachmentImagePreview" class="attachment-image-preview" alt="معاينة الصورة المرفقة" hidden>
+  <span class="attachment-file-icon">📎</span>
+  <span id="attachmentName" class="attachment-file-name"></span>
+  <button type="button" class="remove-attachment" id="removeAttachmentBtn" aria-label="إزالة الملف">×</button>
+</div>
+<div class="composer-bottom">
+  <div class="composer-tools">
+    <label class="provider-control" for="aiProvider">النموذج
+      <select id="aiProvider" class="provider-select" aria-label="اختيار نموذج الذكاء الاصطناعي">
+        <option value="auto" selected>تلقائي (Gemini ثم Ollama)</option>
+        <option value="gemini">Gemini</option>
+        <option value="ollama">Ollama محلي</option>
+        <option value="openai">OpenAI</option>
+      </select>
+    </label>
+    <button type="button" class="btn btn-ghost voice-btn" id="voiceInputBtn" aria-label="بدء الإملاء الصوتي" title="تحويل الصوت إلى نص">🎙️ تحدث</button>
+    <select id="speechLanguage" class="speech-language" aria-label="لغة الإملاء الصوتي" title="لغة الإملاء الصوتي">
+      <option value="ar-SA" selected>العربية</option>
+      <option value="en-US">English</option>
+    </select>
+    <span id="speechStatus" class="speech-status" role="status" aria-live="polite"></span>
+    <button type="button" class="btn btn-ghost attach-btn" id="attachBtn">📎 إرفاق ملف</button>
+    <input type="file" id="fileInput" accept=".pdf,.docx,.jpg,.jpeg,.png,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp" hidden>
+    <span class="composer-hint">PDF وDOCX وصور JPG وPNG وWEBP</span>
+  </div>
+  <button class="btn btn-primary send-btn" id="sendBtn" type="submit">إرسال <span>➤</span></button>
+</div>
+</form><p class="disclaimer">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة دائماً.</p></section>
+</main></div>
+<div id="toastRegion" class="toast-region" aria-live="polite"></div>
+<script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
